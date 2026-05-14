@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Editorial+New:ital@0;1&family=Suisse+Int%27l:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── CUSTOMISE THESE ── */
+  :root {
+    --bg: #ffffff;
+    --border: #e0e0e0;
+    --text-heading: #111111;
+    --text-body: #555555;
+    --text-link: #111111;
+    --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --card-gap: 16px;
+    --speed: 40s;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: var(--font-body);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 32px;
+  }
+
+  .section {
+    width: 100%;
+  }
+
+  .section-header {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-heading);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .track-wrapper {
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+
+  .track {
+    display: flex;
+    gap: var(--card-gap);
+    width: max-content;
+    animation: slide var(--speed) linear infinite;
+  }
+
+  .track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes slide {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(calc(-1 * (var(--card-width, 280px) + var(--card-gap)) * var(--item-count, 5))); }
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 280px;
+    flex-shrink: 0;
+    cursor: default;
+  }
+
+  .card-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 0;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: #e8e8e8;
+    position: relative;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-image img {
+    transform: scale(1.03);
+  }
+
+  /* colour block fallback when no image */
+  .card-image.color-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-image.color-block span {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: white;
+    mix-blend-mode: overlay;
+    opacity: 0.9;
+  }
+
+  .card-label {
+    font-size: 13px;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+
+  /* link style — only applied when card has a link */
+  .card-label a {
+    color: var(--text-link);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-label a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .arrow {
+    font-size: 12px;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  .card-label a:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin-top: 28px;
+  }
+</style>
+</head>
+<body>
+
+<div class="section">
+  <div class="section-header">Other Projects</div>
+
+  <div class="track-wrapper">
+    <div class="track" id="track">
+
+      <!--
+        HOW TO USE EACH CARD:
+        - Replace the color-block div with an <img> tag if you have images
+        - For a LINK label: use the <a href="..."> version
+        - For a DESCRIPTION label: use the plain text version
+        - Change bg color of color-block to match your project
+      -->
+
+      <!-- Card 1 — with link -->
+      <div class="card">
+        <div class="card-image color-block" style="background: #c9913d;">
+          <span>RANGE CRAZY</span>
+        </div>
+        <div class="card-label">
+          <a href="#">See Project <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- Card 2 — with link -->
+      <div class="card">
+        <div class="card-image color-block" style="background: #1a1a2e;">
+          <span>MADAME M</span>
+        </div>
+        <div class="card-label">
+          <a href="#">See Project <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- Card 3 — with link -->
+      <div class="card">
+        <div class="card-image color-block" style="background: #3a35d0;">
+          <span>VÉLOCE</span>
+        </div>
+        <div class="card-label">
+          <a href="#">See Project <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- Card 4 — plain description (no link) -->
+      <div class="card">
+        <div class="card-image color-block" style="background: #2d6a4f;">
+          <span>TERRA</span>
+        </div>
+        <div class="card-label">
+          Brand identity &amp; campaign for a sustainable fashion label.
+        </div>
+      </div>
+
+      <!-- Card 5 — plain description (no link) -->
+      <div class="card">
+        <div class="card-image color-block" style="background: #7b2d8b;">
+          <span>NOVA</span>
+        </div>
+        <div class="card-label">
+          Editorial design and content strategy for a tech publication.
+        </div>
+      </div>
+
+      <!-- Card 6 — with link -->
+      <div class="card">
+        <div class="card-image color-block" style="background: #1c1c1c;">
+          <span>MONOLITH</span>
+        </div>
+        <div class="card-label">
+          <a href="#">See Project <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+</div>
+
+<script>
+  const track = document.getElementById('track');
+  const original = Array.from(track.children);
+  const count = original.length;
+
+  track.style.setProperty('--item-count', count);
+
+  original.forEach(card => {
+    const clone = card.cloneNode(true);
+    track.appendChild(clone);
+  });
+
+  const cardWidth = original[0].offsetWidth;
+  const gap = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--card-gap'));
+  const totalWidth = (cardWidth + gap) * count;
+  track.style.setProperty('--card-width', cardWidth + 'px');
+</script>
+
+</body>
+</html>
